@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="uml2" name="UML Biblioteca v2">
+    <mxGraphModel dx="1186" dy="523" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_Biblioteca" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Biblioteca" vertex="1">
+          <mxGeometry height="322" width="270" x="340" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Biblioteca_a" parent="c_Biblioteca" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- itens: dict&lt;br&gt;- leitores: dict&lt;br&gt;- emprestimos: list" vertex="1">
+          <mxGeometry height="62" width="270" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Biblioteca_d" parent="c_Biblioteca" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Biblioteca_m" parent="c_Biblioteca" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ registar_item(item)&lt;br&gt;+ registar_leitor(leitor)&lt;br&gt;+ obter_item(codigo): ItemBiblioteca&lt;br&gt;+ obter_leitor(id_leitor): Leitor&lt;br&gt;+ pesquisar_itens(termo): list&lt;br&gt;+ listar_itens(): list&lt;br&gt;+ listar_leitores(): list&lt;br&gt;+ listar_emprestimos(): list&lt;br&gt;+ emprestar(codigo_item, id_leitor): Emprestimo&lt;br&gt;+ devolver(codigo_item): Emprestimo&lt;br&gt;+ listar_atrasados(): list&lt;br&gt;+ restaurar_emprestimo(...)" vertex="1">
+          <mxGeometry height="224" width="270" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Leitor" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Leitor" vertex="1">
+          <mxGeometry height="178" width="230" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Leitor_a" parent="c_Leitor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- id_leitor: str&lt;br&gt;- nome: str&lt;br&gt;- contacto: str" vertex="1">
+          <mxGeometry height="62" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Leitor_d" parent="c_Leitor" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Leitor_m" parent="c_Leitor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ id_leitor (leitura)&lt;br&gt;+ nome (leitura/escrita)&lt;br&gt;+ contacto (leitura/escrita)&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="80" width="230" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Emprestimo" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Emprestimo" vertex="1">
+          <mxGeometry height="232" width="250" x="20" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Emprestimo_a" parent="c_Emprestimo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- item: ItemBiblioteca&lt;br&gt;- leitor: Leitor&lt;br&gt;- data_emprestimo: date&lt;br&gt;- data_prevista: date&lt;br&gt;- data_devolucao: date" vertex="1">
+          <mxGeometry height="98" width="250" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Emprestimo_d" parent="c_Emprestimo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Emprestimo_m" parent="c_Emprestimo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ esta_em_aberto(): bool&lt;br&gt;+ registar_devolucao(data)&lt;br&gt;+ esta_atrasado(hoje): bool&lt;br&gt;+ dias_atraso(hoje): int&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="98" width="250" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemBiblioteca" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«abstract»&lt;br&gt;&lt;i&gt;ItemBiblioteca&lt;/i&gt;" vertex="1">
+          <mxGeometry height="248" width="250" x="800" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemBiblioteca_a" parent="c_ItemBiblioteca" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- codigo: str&lt;br&gt;- titulo: str&lt;br&gt;- disponivel: bool" vertex="1">
+          <mxGeometry height="62" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemBiblioteca_d" parent="c_ItemBiblioteca" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemBiblioteca_m" parent="c_ItemBiblioteca" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ codigo (leitura)&lt;br&gt;+ titulo (leitura/escrita)&lt;br&gt;+ disponivel (leitura)&lt;br&gt;+ marcar_emprestado()&lt;br&gt;+ marcar_devolvido()&lt;br&gt;&lt;i&gt;+ prazo_devolucao(): int&lt;/i&gt;&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="134" width="250" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Livro" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Livro" vertex="1">
+          <mxGeometry height="124" width="230" x="690" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Livro_a" parent="c_Livro" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- autor: str&lt;br&gt;- isbn: str" vertex="1">
+          <mxGeometry height="44" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Livro_d" parent="c_Livro" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Livro_m" parent="c_Livro" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ prazo_devolucao(): int  (30 dias)&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="44" width="230" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Revista" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Revista" vertex="1">
+          <mxGeometry height="124" width="230" x="940" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Revista_a" parent="c_Revista" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- numero_edicao: int&lt;br&gt;- editora: str" vertex="1">
+          <mxGeometry height="44" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Revista_d" parent="c_Revista" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Revista_m" parent="c_Revista" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ prazo_devolucao(): int  (10 dias)&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="44" width="230" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_DVD" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="DVD" vertex="1">
+          <mxGeometry height="124" width="230" x="1190" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c_DVD_a" parent="c_DVD" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- duracao_min: int&lt;br&gt;- realizador: str" vertex="1">
+          <mxGeometry height="44" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_DVD_d" parent="c_DVD" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_DVD_m" parent="c_DVD" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ prazo_devolucao(): int  (10 dias)&lt;br&gt;+ para_dict(): dict" vertex="1">
+          <mxGeometry height="44" width="230" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemIndisponivelException" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="ItemIndisponivelException" vertex="1">
+          <mxGeometry height="88" width="210" x="340" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemIndisponivelException_a" parent="c_ItemIndisponivelException" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- titulo: str" vertex="1">
+          <mxGeometry height="26" width="210" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemIndisponivelException_d" parent="c_ItemIndisponivelException" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemIndisponivelException_m" parent="c_ItemIndisponivelException" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ get_mensagem(): str" vertex="1">
+          <mxGeometry height="26" width="210" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MenuConsola" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="MenuConsola" vertex="1">
+          <mxGeometry height="232" width="250" x="20" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MenuConsola_a" parent="c_MenuConsola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- biblioteca: Biblioteca&lt;br&gt;- repositorio" vertex="1">
+          <mxGeometry height="44" width="250" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MenuConsola_d" parent="c_MenuConsola" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MenuConsola_m" parent="c_MenuConsola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ executar()&lt;br&gt;- registar_item()&lt;br&gt;- registar_leitor()&lt;br&gt;- pesquisar_itens()&lt;br&gt;- listar_itens()&lt;br&gt;- emprestar()&lt;br&gt;- devolver()&lt;br&gt;- listar_atrasados()" vertex="1">
+          <mxGeometry height="152" width="250" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioJSON" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" value="RepositorioJSON" vertex="1">
+          <mxGeometry height="106" width="250" x="340" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioJSON_a" parent="c_RepositorioJSON" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- caminho: str" vertex="1">
+          <mxGeometry height="26" width="250" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioJSON_d" parent="c_RepositorioJSON" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioJSON_m" parent="c_RepositorioJSON" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ guardar(biblioteca)&lt;br&gt;+ carregar(): Biblioteca" vertex="1">
+          <mxGeometry height="44" width="250" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioSQLite" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" value="RepositorioSQLite" vertex="1">
+          <mxGeometry height="106" width="250" x="640" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioSQLite_a" parent="c_RepositorioSQLite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="- caminho: str" vertex="1">
+          <mxGeometry height="26" width="250" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioSQLite_d" parent="c_RepositorioSQLite" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c_RepositorioSQLite_m" parent="c_RepositorioSQLite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ guardar(biblioteca)&lt;br&gt;+ carregar(): Biblioteca" vertex="1">
+          <mxGeometry height="44" width="250" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fabrica_itens" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" value="«módulo»&lt;br&gt;fabrica_itens" vertex="1">
+          <mxGeometry height="88" width="250" x="940" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fabrica_itens_a" parent="c_fabrica_itens" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="10" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fabrica_itens_d" parent="c_fabrica_itens" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fabrica_itens_m" parent="c_fabrica_itens" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=12;" value="+ item_de_dict(d): ItemBiblioteca" vertex="1">
+          <mxGeometry height="26" width="250" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Exception" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;collapsible=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Exception" vertex="1">
+          <mxGeometry height="34" width="170" x="570" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ItemNaoEncontradoException" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;collapsible=0;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ItemNaoEncontradoException" vertex="1">
+          <mxGeometry height="34" width="210" x="570" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c_LeitorNaoEncontradoException" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;collapsible=0;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="LeitorNaoEncontradoException" vertex="1">
+          <mxGeometry height="34" width="240" x="800" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="inh1" edge="1" parent="1" source="c_Livro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_ItemBiblioteca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh2" edge="1" parent="1" source="c_Revista" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_ItemBiblioteca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh3" edge="1" parent="1" source="c_DVD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_ItemBiblioteca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh4" edge="1" parent="1" source="c_ItemIndisponivelException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_Exception" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh5" edge="1" parent="1" source="c_ItemNaoEncontradoException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_Exception" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh6" edge="1" parent="1" source="c_LeitorNaoEncontradoException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=14;endFill=0;" target="c_Exception" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startSize=14;startFill=0;endArrow=none;" target="c_ItemBiblioteca" value="tem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1_s" connectable="0" parent="a1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1_t" connectable="0" parent="a1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startSize=14;startFill=0;endArrow=none;" target="c_Leitor" value="tem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_s" connectable="0" parent="a2" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_t" connectable="0" parent="a2" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startSize=14;startFill=1;endArrow=none;" target="c_Emprestimo" value="regista">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3_s" connectable="0" parent="a3" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3_t" connectable="0" parent="a3" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" edge="1" parent="1" source="c_Emprestimo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;" target="c_ItemBiblioteca" value="refere">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_s" connectable="0" parent="s1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_t" connectable="0" parent="s1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" edge="1" parent="1" source="c_Emprestimo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;" target="c_Leitor" value="feito por">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_s" connectable="0" parent="s2" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_t" connectable="0" parent="s2" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_ItemIndisponivelException" value="lança">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_ItemNaoEncontradoException" value="lança">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="c_Biblioteca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_LeitorNaoEncontradoException" value="lança">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="c_MenuConsola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_Biblioteca" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="c_MenuConsola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_RepositorioJSON" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="c_MenuConsola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_RepositorioSQLite" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" edge="1" parent="1" source="c_RepositorioJSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_Biblioteca" value="cria">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" edge="1" parent="1" source="c_RepositorioSQLite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_Biblioteca" value="cria">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d9" edge="1" parent="1" source="c_RepositorioJSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_fabrica_itens" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d10" edge="1" parent="1" source="c_RepositorioSQLite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;" target="c_fabrica_itens" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
