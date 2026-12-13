@@ -8,3 +8,4 @@ dados/*.json
 dados/*.db
 dados/*.tmp
 !dados/.gitkeep
+db.sqlite3
