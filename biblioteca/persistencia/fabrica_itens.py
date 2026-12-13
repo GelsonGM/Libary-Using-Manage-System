@@ -5,7 +5,7 @@ from dominio.dvd import DVD
 
 def item_de_dict(d):
   """
-   Cria o item certo a partir do campo 'tipo' guardado no ficheiro.
+   Cria o item certo (Livro, Revista ou DVD) a partir do campo 'tipo' guardado no ficheiro.
   """
   tipo = d ["tipo"]
   if tipo == "Livro":

@@ -18,11 +18,14 @@ from .servico import biblioteca
 
 def erro(mensagem, estado):
   """
-   Resposta de erro uniforme: {"erro": "..."} com o código HTTP certo.
+   Resposta de erro uniforme: {"erro": "..."} com o código HTTP certo ou indicado.
   """
   return JsonResponse({"erro": mensagem}, status=estado)
 
 def ler_json(request):
+  """
+   Lê o corpo do pedido como JSON. Lança ValueError se for inválido.
+  """
   try:
     return json.loads(request.body)
   except json.JSONDecodeError:
@@ -33,6 +36,9 @@ def ler_json(request):
 @csrf_exempt
 @require_POST
 def emprestar(request):
+  """
+   POST: empresta um item. Devolve 201, ou 409 (item emprestado), 404 (não existe) ou 400 (dados inválidos).
+  """
   try:
     dados = ler_json(request)
     emprestimo = biblioteca.emprestar(dados["codigo_item"], dados["id_leitor"])
@@ -120,4 +126,19 @@ def registar_leitor(request):
 def listar_leitores(request):
   dados = [leitor.para_dict() for leitor in biblioteca.listar_leitores()]
   return JsonResponse({"leitores": dados})
+
+def listar_emprestimos_abertos(request):
+    dados = [
+        {
+            "titulo": e.item.titulo,
+            "tipo": e.item.para_dict()["tipo"],
+            "leitor": e.leitor.nome,
+            "data_emprestimo": str(e.data_emprestimo),
+            "data_prevista": str(e.data_prevista),
+            "em_atraso": e.esta_atrasado(),
+        }
+        for e in biblioteca.listar_emprestimos()
+        if e.esta_em_aberto()
+    ]
+    return JsonResponse({"emprestimos": dados})
 

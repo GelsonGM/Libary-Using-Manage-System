@@ -9,3 +9,4 @@ dados/*.db
 dados/*.tmp
 !dados/.gitkeep
 db.sqlite3
+node_modules/

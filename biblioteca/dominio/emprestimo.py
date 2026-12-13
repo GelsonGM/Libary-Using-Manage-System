@@ -2,10 +2,13 @@ from datetime import date, timedelta
 
 class Emprestimo:
   """
-  Liga um item a um leitor, como aaas datas do empréstimo. 
+   Empréstimo de um item a um leitor. Calcula a data prevista de devolução a partir do prazo do item. 
   """
   
   def __init__(self, item, leitor, data_emprestimo=None):
+    """
+     Cria o empréstimo. A data prevista é a data do empréstimo mais o prazo do item (polimorfismo).
+    """
     self.__item = item
     self.__leitor = leitor
     self.__data_emprestimo = data_emprestimo or date.today()
@@ -42,25 +45,33 @@ class Emprestimo:
     return self.__data_devolucao is None
     
   def registar_devolucao(self, data=None):
+    """
+     Regista a data de devolução. Lança ValueError se já foi devolvido.
+    """
     if not self.esta_em_aberto():
       raise ValueError("Este empréstimo já foi devolvido.")
     self.__data_devolucao = data or date.today()
       
   def esta_atrasado(self, hoje=None):
     """
-     Atrasado = em aberto e a data prevista já passou.
+     Verdadeiro se está em aberto e a data prevista já passou.
     """
     hoje = hoje or date.today()
     return self.esta_em_aberto() and hoje > self.__data_prevista
     
   def dias_atraso(self, hoje=None):
+    """
+     Número de dias de atraso (0 se não está atrasado).
+    """
     hoje = hoje or date.today()
     if not self.esta_atrasado(hoje):
       return 0
     return (hoje - self.__data_prevista).days
     
   def para_dict(self):
-    # Guardamos identificadores (não objectos) e datas em texto.
+    """
+     Guarda o código do item, o id do leitor e as datas em texto (não guarda objectos).
+    """
     return {
       "codigo_item": self.__item.codigo,
       "id_leitor": self.__leitor.id_leitor,

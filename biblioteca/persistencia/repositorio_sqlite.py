@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS emprestimos (
 
 class RepositorioSQLite:
   """
-   Guarda e carrega a Biblioteca numa base de dados SQLite.
+   Guarda e carrega a Biblioteca numa base de dados SQLite (itens, leitores e empréstimos).
   """
   
   def __init__(self, caminho):
@@ -52,6 +52,9 @@ class RepositorioSQLite:
     return ligacao
   
   def guardar(self, biblioteca):
+    """
+     Grava tudo numa transacção: ou grava tudo, ou nada.
+    """
     ligacao = self.__ligar()
     try:
       # 'with' faz commit se correr bem e rollback se houver erro
@@ -90,6 +93,9 @@ class RepositorioSQLite:
       ligacao.close()
          
   def carregar(self):
+    """
+     Devolve uma Biblioteca com os dados da base de dados.
+    """
     biblioteca = Biblioteca()
     ligacao = self.__ligar()
     try:

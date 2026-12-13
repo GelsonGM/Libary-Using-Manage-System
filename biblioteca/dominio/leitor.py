@@ -1,7 +1,7 @@
 
 class Leitor:
   """
-   Leitor da biblioteca: Quem pode pedir itens emprestado.
+   Leitor da biblioteca: pessoa que pode pedir itens emprestados.
   """
   
   def __init__(self, id_leitor, nome, contacto=""):
@@ -13,7 +13,10 @@ class Leitor:
     
   @property
   def id_leitor(self):
-    return self.__id_leitor     # Só leitura
+    """
+    Identificador único do leitor (só leitura).
+    """
+    return self.__id_leitor    
   
   @property
   def nome(self):
@@ -21,6 +24,9 @@ class Leitor:
   
   @nome.setter
   def nome(self, valor):
+    """
+    Altera o nome. Lança ValueError se for vazio.
+    """
     if not valor or not valor.strip():
       raise ValueError("O nome não pode ser vazio.")
     self.__nome = valor.strip()
@@ -34,6 +40,9 @@ class Leitor:
     self.__contacto = valor
     
   def para_dict(self):
+    """
+    Converte o leitor num dicionário para guardar.
+    """
     return {
       "id_leitor": self.__id_leitor,
       "nome": self.__nome,

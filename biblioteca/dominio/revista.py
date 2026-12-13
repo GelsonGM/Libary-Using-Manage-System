@@ -2,7 +2,7 @@ from dominio.item_biblioteca import ItemBiblioteca
 
 class Revista(ItemBiblioteca):
   """
-    Revista: item com número de edição  e editora. Prazo de 10 dias.
+    Revista (número da edição e editora). Prazo de devolução: 10 dias.
   """
   prazo_dias = 10
   
@@ -17,6 +17,9 @@ class Revista(ItemBiblioteca):
   
   @numero_edicao.setter
   def numero_edicao(self, valor):
+    """
+    Altera o valor. Lança ValueError se não for um inteiro positivo.
+    """
     if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
       raise ValueError("O número da edição deve ser um inteiro positivo.")
     self.__numero_edicao = valor
@@ -26,6 +29,9 @@ class Revista(ItemBiblioteca):
     return self.__editora
   
   def prazo_devolucao(self):
+    """
+    Devolve o prazo da Revista (10 dias).
+    """
     return self.prazo_dias
   
   def para_dict(self):

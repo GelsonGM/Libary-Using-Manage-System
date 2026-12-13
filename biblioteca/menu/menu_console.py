@@ -20,7 +20,7 @@ def ler_interiro(mensagem):
       
 class MenuConsola:
   """
-   Apenas pede dados e mostra resultados: As regras ficam na Biblioteca.
+   Menu em consola. Só pede dados e mostra resultados; as regras ficam na Biblioteca.
   """
   
   def __init__(self, biblioteca, repositorio):
@@ -28,6 +28,9 @@ class MenuConsola:
     self.__repositorio = repositorio
     
   def executar(self):
+    """
+     Ciclo principal: mostra o menu, executa a opção e converte as excepções em mensagens.
+    """
     opcoes = {
       "1": self.__registar_item,
       "2": self.__registar_leitor,

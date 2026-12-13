@@ -20,6 +20,9 @@ class DVD(ItemBiblioteca):
   
   @duracao_min.setter
   def duracao_min(self, valor):
+    """
+    Altera o valor. Lança ValueError se não for um inteiro positivo.
+    """
     # bool é subclasse de int em python, por isso excluímos Tru/False
     if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
       raise ValueError("A duração deve ser um número inteiro positivo.")
@@ -34,6 +37,9 @@ class DVD(ItemBiblioteca):
     return self.prazo_dias
   
   def para_dict(self):
+    """
+    Dados do item, mais o campo 'tipo' usado para recriar a subclasse certa ao carregar.
+    """
     dados = super().para_dict()   # Reaproveita os dados do pai
     dados["tipo"] = "DVD"       # Para saber que classe cria ao carregar
     dados["duracao_min"] = self.__duracao_min

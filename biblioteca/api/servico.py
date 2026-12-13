@@ -1,3 +1,6 @@
+"""
+ Cria uma única Biblioteca e o repositório, partilhados por todas as views.
+"""
 from django.conf import settings
 from persistencia.repositorio_sqlite import RepositorioSQLite
 

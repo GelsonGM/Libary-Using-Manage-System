@@ -2,7 +2,7 @@ from dominio.item_biblioteca import ItemBiblioteca
 
 class Livro(ItemBiblioteca):
   """
-   Livro: item com autor e ISBN. Prazo de 30 dias.
+   Livro (autor e ISBN). Prazo de devolução: 30 dias.
   """
   prazo_dias = 30
   
@@ -29,9 +29,15 @@ class Livro(ItemBiblioteca):
   
   # Implementa o método abstrato: É aqui que o polimorfismo
   def prazo_devolucao(self):
+    """
+    Devolve o prazo do Livro (30 dias).
+    """
     return self.prazo_dias
   
   def para_dict(self):
+    """
+    Dados do item, mais o campo 'tipo' usado para recriar a subclasse certa ao carregar.
+    """
     dados = super().para_dict()   # Reaproveita os dados do pai
     dados["tipo"] = "Livro"       # Para saber que classe cria ao carregar
     dados["autor"] = self.__autor

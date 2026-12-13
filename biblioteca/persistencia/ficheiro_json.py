@@ -16,6 +16,9 @@ class RepositorioJSON:
     self.__caminho = caminho
     
   def guardar(self, biblioteca):
+    """
+     Escreve num ficheiro temporário e substitui o original, para não o corromper se falhar.
+    """
     dados = {
       "itens": [i.para_dict() for i in biblioteca.listar_itens()],
       "leitores": [l.para_dict() for l in biblioteca.listar_leitores()],
@@ -32,6 +35,9 @@ class RepositorioJSON:
     os.replace(temporario, self.__caminho)
     
   def carregar(self):
+    """
+     Devolve uma Biblioteca com os dados do ficheiro (vazia se não existe).
+    """
     biblioteca = Biblioteca()
     # Sem ficheiro, ou ficheiro vazio: Começa com a biblioteca vazia
     if not os.path.exists(self.__caminho) or os.path.getsize(self.__caminho) == 0:

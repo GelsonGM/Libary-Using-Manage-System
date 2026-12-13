@@ -1,6 +1,9 @@
+"""
+ Excepções do domínio da biblioteca.
+"""
 class ItemIndisponivelException(Exception):
   """
-  Lançada quando se tenta emprestar um item que já foi emprestado
+  Lançada quando se tenta emprestar um item que já está emprestado
   """
   
   def __init__(self, titulo):
@@ -23,7 +26,7 @@ class ItemNaoEncontradoException(Exception):
   
 class LeitorNaoEncontradoException(Exception):
   """
-   Lançada quando se tenta procurar por um leitor com um código que não existe
+   Lançada quando não existe  nenhum leitor com o id indicado.
   """
   def __init__(self, id_leitor):
     super().__init__(f"Não existe nehum leitor com o id '{id_leitor}'.")
